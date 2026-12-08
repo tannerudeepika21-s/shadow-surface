@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shadow Surface</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5fb0f5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Sacramento&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div class="stats"><span id="sc">0</span><span class="sub">Best <b id="bs">0</b></span><div class="coinline"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#b8860b" stroke-width="1.5"/></svg><span id="cn">0</span></div></div>
+  <div id="btns" data-ui>
+    <button class="ibtn" id="mute" type="button" aria-label="Music on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    <button class="ibtn" id="pause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="#1b2340" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#1b2340" stroke="none"/></svg></button>
+  </div>
+</div>
+<div id="menu">
+  <div class="tap">Tap to play</div>
+  <div class="mrow">
+    <button class="mb" id="bMusic" type="button" data-ui><span>Music</span><small id="mMusicCap"></small></button>
+    <button class="mb" id="bTop" type="button" data-ui><span>Top run</span><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0V4zM5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 13v4M8 20h8"/></svg><b id="mTop">0</b></small></button>
+    <button class="mb" id="bShop" type="button" data-ui><span>Shop</span><small><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#b8860b" stroke-width="1.5"/></svg><b id="mWallet">0</b></small></button>
+  </div>
+</div>
+<div class="panel" id="shop" data-ui>
+  <div class="phead"><div class="ptitle">Shop</div><div class="wallet"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd23f" stroke="#b8860b" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#b8860b" stroke-width="1.5"/></svg><span id="walletS">0</span></div><button class="ibtn" id="shopX" type="button" aria-label="Close shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="grid" id="shopGrid"></div>
+  <p class="note">Touch the gold coins on the road with your shadow, then spend them here on new heroes.</p>
+</div>
+<div class="panel" id="toprun" data-ui>
+  <div class="phead"><div class="ptitle">Top run</div><button class="ibtn" id="topX" type="button" aria-label="Close top run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="plabel">Your highest score since you started playing</div>
+  <div class="big" id="topBig">0</div>
+  <ol class="tl" id="topList"></ol>
+  <div class="stat2"><span>Runs played <b id="tRuns">0</b></span><span>Coins collected <b id="tCoins">0</b></span></div>
+</div>
+<div id="ui" style="display:none">
+  <div class="card">
+    <h1 id="title">Touched!</h1>
+    <p id="l1"></p>
+    <p id="l2"></p>
+    <p class="dim" id="l3"></p>
+    <p id="cta">Tap to play again</p>
+    <button class="btn" type="button" data-ui id="toMenu">Menu</button><button class="btn" type="button" data-ui id="toShop">Shop</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
